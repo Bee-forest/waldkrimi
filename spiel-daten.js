@@ -22,6 +22,14 @@ const GAME = {
   logo: "media/logo.png",      // Logo (optional) – fehlt es, wird nur der Text gezeigt
   banner: "media/banner.jpg",  // Waldbild für den Startbildschirm (optional)
   version: "1",
+  /* GPS-Indizien: Bilder, Videos und Audios einer Station (außer dem ersten = Begrüßung)
+     erscheinen erst, wenn man nah genug an ihrem GPS-Punkt steht – als Popup.
+     Dafür beim Indiz  lat: ..., lng: ...  eintragen (optional  radius: 5).
+     geo: false = Indiz erscheint ohne GPS direkt im Ablauf.
+     Hinweis: Handy-GPS ist im Wald meist nur auf 5–15 m genau. Bei 3 m kann es dauern,
+     bis ein Indiz aufpoppt. Empfehlung: 8–10 m. */
+  clueRadius: 3,
+
   hintPenaltyMin: 2,       // Strafminuten pro Hinweis
   solutionPenaltyMin: 5,   // Strafminuten für "Lösung anzeigen"
 

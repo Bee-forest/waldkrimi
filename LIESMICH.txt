@@ -55,11 +55,21 @@ WALDKRIMI DER FBG DÜRRBACHGRUND – Outdoor-Escape-Spiel als Web-App
    Bilder, Audios und Videos aufs Handy geladen und das Spiel läuft auch ohne Netz.
    Wenn du später Medien austauschst: in spiel-daten.js die Zahl bei version erhöhen.
 
-6. KARTE
+6. VERSTECKTE INDIZIEN (GPS)
+   An jedem Einsatzort kommt zuerst die Begrüßung (erstes Medium). Alle weiteren Bilder,
+   Videos und Audios der Station sind im Gelände versteckt: Sie poppen erst auf, wenn man
+   im Umkreis ihres GPS-Punkts steht. Dazu beim Indiz in spiel-daten.js eintragen:
+       lat: 50.7123, lng: 11.7456,      (optional: radius: 8)
+   Standard-Radius: clueRadius (3 m). Handy-GPS ist im Wald meist nur auf 5–15 m genau –
+   8–10 m funktionieren zuverlässiger. Eine Heiß/Kalt-Anzeige hilft beim Suchen.
+   Ohne GPS-Punkt kann das Indiz per Button geöffnet werden. Soll ein Medium ohne GPS
+   im Ablauf erscheinen:  geo: false
+
+7. KARTE
    Das Kartensymbol oben rechts zeigt die Route, die Stationen (gelb = nächstes Ziel)
    und den eigenen Standort (blauer Punkt). Die Kartenkacheln kommen aus OpenStreetMap
    und brauchen Internet – ohne Netz sieht man Route, Stationen und Standort auf leerem Grund.
 
-7. SPIELSTAND
+8. SPIELSTAND
    Der Spielstand bleibt auf dem Handy gespeichert – auch wenn der Browser geschlossen wird.
    Neustart über das Menü (☰ oben rechts).
