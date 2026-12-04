@@ -60,8 +60,8 @@ WALDKRIMI DER FBG DÜRRBACHGRUND – Outdoor-Escape-Spiel als Web-App
    Videos und Audios der Station sind im Gelände versteckt: Sie poppen erst auf, wenn man
    im Umkreis ihres GPS-Punkts steht. Dazu beim Indiz in spiel-daten.js eintragen:
        lat: 50.7123, lng: 11.7456,      (optional: radius: 8)
-   Standard-Radius: clueRadius (3 m). Handy-GPS ist im Wald meist nur auf 5–15 m genau –
-   8–10 m funktionieren zuverlässiger. Eine Heiß/Kalt-Anzeige hilft beim Suchen.
+   Standard-Radius: clueRadius (10 m). Handy-GPS ist im Wald meist nur auf 5–15 m genau,
+   deshalb 8–10 m. Eine Heiß/Kalt-Anzeige hilft beim Suchen.
    Ohne GPS-Punkt kann das Indiz per Button geöffnet werden. Soll ein Medium ohne GPS
    im Ablauf erscheinen:  geo: false
 

@@ -515,7 +515,7 @@ function updateGeoUI() {
     const open = clues().filter(c => !S.found[c.id] && c.m.lat != null);
     if (!open.length) return;
     const d = Math.min(...open.map(c => hav(pos.lat, pos.lng, c.m.lat, c.m.lng)));
-    const lvl = d < 8 ? 5 : d < 15 ? 4 : d < 30 ? 3 : d < 60 ? 2 : 1;
+    const lvl = d < 15 ? 5 : d < 25 ? 4 : d < 45 ? 3 : d < 80 ? 2 : 1;
     const words = ["", "Eiskalt ❄️", "Kalt", "Lauwarm", "Warm", "Heiß 🔥 – ganz nah!"];
     meter.querySelectorAll("i").forEach((x, i) => x.classList.toggle("on", i < lvl));
     const t = $("#mtext"); if (t) t.textContent = words[lvl] + (pos.acc > 12 ? `  (GPS ± ${Math.round(pos.acc)} m)` : "");

@@ -27,8 +27,8 @@ const GAME = {
      Dafür beim Indiz  lat: ..., lng: ...  eintragen (optional  radius: 5).
      geo: false = Indiz erscheint ohne GPS direkt im Ablauf.
      Hinweis: Handy-GPS ist im Wald meist nur auf 5–15 m genau. Bei 3 m kann es dauern,
-     bis ein Indiz aufpoppt. Empfehlung: 8–10 m. */
-  clueRadius: 3,
+     bis ein Indiz aufpoppt. Daher 10 m (Bereich 8–10 m empfohlen). */
+  clueRadius: 10,
 
   hintPenaltyMin: 2,       // Strafminuten pro Hinweis
   solutionPenaltyMin: 5,   // Strafminuten für "Lösung anzeigen"
