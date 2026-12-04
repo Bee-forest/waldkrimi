@@ -496,7 +496,7 @@ function checkClues() {
     clues(si).forEach(c => {
       if (S.found[c.id] || c.m.lat == null || c.m.lng == null) return;
       const d = hav(pos.lat, pos.lng, c.m.lat, c.m.lng);
-      if (d <= (c.m.radius || GAME.clueRadius || 3)) foundNow(c.id);
+      if (d <= (c.m.radius || GAME.clueRadius || 10)) foundNow(c.id);
     });
   }
 }
