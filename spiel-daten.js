@@ -17,10 +17,20 @@
    ===================================================================== */
 
 const GAME = {
-  title: "Waldkrimi",
+  title: "Waldkrimi der FBG Dürrbachgrund",
+  brand: "Forstbetriebsgemeinschaft Dürrbachgrund",   // Text oben in der Kopfzeile
+  logo: "media/logo.png",      // Logo (optional) – fehlt es, wird nur der Text gezeigt
+  banner: "media/banner.jpg",  // Waldbild für den Startbildschirm (optional)
   version: "1",
   hintPenaltyMin: 2,       // Strafminuten pro Hinweis
   solutionPenaltyMin: 5,   // Strafminuten für "Lösung anzeigen"
+
+  /* Wegeroute für die Karte: Liste von Punkten [Breite, Länge] entlang der Wege,
+     in Laufrichtung. Bleibt sie leer, verbindet die Karte einfach die Stationen.
+     Tipp: Route in komoot/OSM planen, als GPX exportieren und mir schicken. */
+  route: [
+    // [50.0000, 11.0000],
+  ],
 
   locations: [
     { name: "Holzlagerplatz am Parkplatz", lat: null, lng: null, radius: 40 }, // TODO

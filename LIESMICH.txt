@@ -1,5 +1,5 @@
-WALDKRIMI – Outdoor-Escape-Spiel als Web-App
-=============================================
+WALDKRIMI DER FBG DÜRRBACHGRUND – Outdoor-Escape-Spiel als Web-App
+===================================================================
 
 1. HOCHLADEN
    - Den ganzen Ordner "waldkrimi" auf deinen Webspace laden (FTP oder Dateimanager des Hosters).
@@ -14,11 +14,18 @@ WALDKRIMI – Outdoor-Escape-Spiel als Web-App
      * Lösungen, die vom Gelände abhängen (Infotafel, Grenzstein, Jahresringe, Pfeile,
        Durchmesser des Stumpfs, Sicht vom Hochsitz).
    - Solange keine Koordinaten eingetragen sind, kann man jede Station ohne GPS öffnen.
+   - route: Punkte entlang der Wege für die Karte (sonst werden die Stationen verbunden).
+     Am einfachsten: Route in komoot oder OSM aufzeichnen, als GPX exportieren und an Claude schicken.
+   - Farben: ganz oben in index.html unter "FARBEN – hier anpassen" (--gruen, --akzent).
    - answers: null / correct: null / min: null bedeutet "jede Antwort ist richtig" – praktisch zum Testen.
 
 3. MEDIEN (Ordner media)
    Dateien genau so benennen. Fehlt eine Datei, zeigt das Spiel stattdessen den Sprechertext.
    Format: Audio .mp3, Video .mp4 (hochkant oder quer, möglichst unter 20 MB), Bilder .jpg
+
+   ALLGEMEIN
+   logo.png    (Logo der FBG, wird oben auf dem Startbildschirm gezeigt)
+   banner.jpg  (Waldbild für den Startbildschirm)
 
    FAMILIE
    F1.mp3  F1-koenigseiche.jpg
@@ -48,6 +55,11 @@ WALDKRIMI – Outdoor-Escape-Spiel als Web-App
    Bilder, Audios und Videos aufs Handy geladen und das Spiel läuft auch ohne Netz.
    Wenn du später Medien austauschst: in spiel-daten.js die Zahl bei version erhöhen.
 
-6. SPIELSTAND
+6. KARTE
+   Das Kartensymbol oben rechts zeigt die Route, die Stationen (gelb = nächstes Ziel)
+   und den eigenen Standort (blauer Punkt). Die Kartenkacheln kommen aus OpenStreetMap
+   und brauchen Internet – ohne Netz sieht man Route, Stationen und Standort auf leerem Grund.
+
+7. SPIELSTAND
    Der Spielstand bleibt auf dem Handy gespeichert – auch wenn der Browser geschlossen wird.
    Neustart über das Menü (☰ oben rechts).

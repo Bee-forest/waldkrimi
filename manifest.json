@@ -1,10 +1,10 @@
 {
-  "name": "Waldkrimi – Outdoor-Escape-Spiel",
+  "name": "Waldkrimi der FBG Dürrbachgrund",
   "short_name": "Waldkrimi",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0f1a14",
-  "theme_color": "#0f1a14",
+  "background_color": "#2f5d3a",
+  "theme_color": "#2f5d3a",
   "lang": "de",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },

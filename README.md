@@ -1,6 +1,6 @@
-# Waldkrimi – Outdoor-Escape-Spiel im Wald
+# Waldkrimi der FBG Dürrbachgrund
 
-Web-App für ein GPS-Escape-Spiel mit Forst-Thema – zwei Fälle auf derselben Strecke:
+Web-App (ohne Scrollen, ein Bildschirm pro Schritt, mit Karte) für ein GPS-Escape-Spiel mit Forst-Thema – zwei Fälle auf derselben Strecke:
 
 - **Familie:** Die verschwundene Königseiche
 - **Profi:** Tod am Polter
