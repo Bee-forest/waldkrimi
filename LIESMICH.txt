@@ -1,0 +1,53 @@
+WALDKRIMI – Outdoor-Escape-Spiel als Web-App
+=============================================
+
+1. HOCHLADEN
+   - Den ganzen Ordner "waldkrimi" auf deinen Webspace laden (FTP oder Dateimanager des Hosters).
+   - Danach erreichbar unter z. B.:  https://www.deine-website.de/waldkrimi/
+   - WICHTIG: Die Seite muss über https laufen, sonst funktioniert GPS nicht.
+   - Diesen Link auf deiner Website verlinken oder als QR-Code am Startpunkt aushängen.
+
+2. ANPASSEN (Datei spiel-daten.js, mit jedem Texteditor)
+   - Alle Stellen mit TODO ausfüllen:
+     * Koordinaten der 7 Stationen (lat / lng). Tipp: In Google Maps lange auf den Punkt
+       tippen, dann erscheinen die Zahlen, z. B. 50.5612, 11.8104.
+     * Lösungen, die vom Gelände abhängen (Infotafel, Grenzstein, Jahresringe, Pfeile,
+       Durchmesser des Stumpfs, Sicht vom Hochsitz).
+   - Solange keine Koordinaten eingetragen sind, kann man jede Station ohne GPS öffnen.
+   - answers: null / correct: null / min: null bedeutet "jede Antwort ist richtig" – praktisch zum Testen.
+
+3. MEDIEN (Ordner media)
+   Dateien genau so benennen. Fehlt eine Datei, zeigt das Spiel stattdessen den Sprechertext.
+   Format: Audio .mp3, Video .mp4 (hochkant oder quer, möglichst unter 20 MB), Bilder .jpg
+
+   FAMILIE
+   F1.mp3  F1-koenigseiche.jpg
+   F2.mp3  F2-notizbuch.jpg  F2-baumarten.jpg
+   F3.mp3  F3-grenzstein-alt.jpg
+   F4.mp3  F4-schnitt.jpg
+   F5.mp3  F5-wildkamera.mp4
+   F6.mp3  F6-reifenspur.jpg  F6-fahrzeuge.jpg
+   F7-aufloesung.mp4
+
+   PROFI
+   P1.mp3  P1-zeitung.jpg  P1-polterliste.jpg  P2.mp3
+   P2-notizbuch.jpg  P3.mp3
+   P4.mp3  P5.mp3  P3-grenzstein-alt.jpg  P6.mp3
+   P4-protokoll-falsch.jpg  P4-protokoll-echt.jpg
+   P7.mp3  P5-wildkamera.mp4  P8.mp3
+   P6-letztes-video.mp4  P6-chat.jpg  P6-polizeibericht.jpg
+   P7-gestaendnis.mp4  P10.mp3
+
+4. TESTEN
+   - Testmodus ohne GPS:  https://www.deine-website.de/waldkrimi/?test
+     (Stationen lassen sich überall öffnen.)
+   - Danach einmal mit echtem GPS die ganze Strecke ablaufen.
+
+5. OFFLINE
+   Spieler tippen auf der Startseite auf "Spiel herunterladen". Dann werden alle Texte,
+   Bilder, Audios und Videos aufs Handy geladen und das Spiel läuft auch ohne Netz.
+   Wenn du später Medien austauschst: in spiel-daten.js die Zahl bei version erhöhen.
+
+6. SPIELSTAND
+   Der Spielstand bleibt auf dem Handy gespeichert – auch wenn der Browser geschlossen wird.
+   Neustart über das Menü (☰ oben rechts).

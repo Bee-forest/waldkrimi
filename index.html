@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1a14">
+<title>Waldkrimi</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root {
+    --bg: #0f1a14; --bg2: #16241c; --card: #1c2e24; --line: #2c4436;
+    --text: #ece6d6; --muted: #a9b3a5; --accent: #d9a441; --accent2: #f0c46a;
+    --ok: #7fbf6a; --bad: #e0705a;
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    --sans: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  body.profi { --bg: #0d0f12; --bg2: #15181d; --card: #1b1f26; --line: #2c323c; --accent: #c8423a; --accent2: #e86a5f; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.5; }
+  body { min-height: 100vh; background:
+      radial-gradient(ellipse at 50% -10%, rgba(255,255,255,.06), transparent 60%),
+      var(--bg); }
+  #app { max-width: 560px; margin: 0 auto; padding: 16px 16px 96px; padding-top: calc(16px + env(safe-area-inset-top)); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: normal; line-height: 1.2; margin: 0 0 .4em; }
+  h1 { font-size: 2.1rem; letter-spacing: .02em; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.1rem; color: var(--accent2); }
+  p { margin: 0 0 1em; }
+  .muted { color: var(--muted); font-size: .92rem; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; color: var(--accent); margin-bottom: .3em; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 0 0 14px; }
+  .btn { display: block; width: 100%; border: 0; border-radius: 12px; padding: 14px 16px; font-size: 1.05rem; font-family: var(--sans);
+         background: var(--accent); color: #17120a; font-weight: 600; cursor: pointer; margin: 8px 0; text-align: center; text-decoration: none; }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: normal; }
+  .btn.small { padding: 9px 12px; font-size: .92rem; width: auto; display: inline-block; margin: 4px 6px 4px 0; }
+  .mode { text-align: left; padding: 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--text); width: 100%;
+          margin-bottom: 12px; cursor: pointer; font-family: var(--sans); font-size: 1rem; }
+  .mode b { font-family: var(--serif); font-size: 1.35rem; font-weight: normal; display: block; margin: 2px 0 4px; }
+  .mode.familie { border-left: 5px solid #d9a441; }
+  .mode.profi { border-left: 5px solid #c8423a; }
+  input[type=text], input[type=number] { width: 100%; padding: 13px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg2);
+         color: var(--text); font-size: 1.05rem; font-family: var(--sans); }
+  input:focus { outline: 2px solid var(--accent); }
+  .opt { display: block; width: 100%; text-align: left; padding: 12px 14px; margin: 6px 0; border-radius: 10px; border: 1px solid var(--line);
+         background: var(--bg2); color: var(--text); font-size: 1rem; cursor: pointer; font-family: var(--sans); }
+  .opt.sel { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--bg2)); }
+  .task { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; }
+  .task:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+  .task.done .q::before { content: "✓ "; color: var(--ok); }
+  .q { font-weight: 600; margin-bottom: 8px; }
+  .fb { margin-top: 6px; font-size: .95rem; min-height: 1.2em; }
+  .fb.bad { color: var(--bad); } .fb.ok { color: var(--ok); }
+  .shake { animation: shake .35s; }
+  @keyframes shake { 20%,60% { transform: translateX(-6px) } 40%,80% { transform: translateX(6px) } }
+  .media { margin: 0 0 14px; }
+  .media .mt { font-size: .85rem; color: var(--muted); margin-bottom: 6px; }
+  .media img, .media video { width: 100%; border-radius: 10px; display: block; background: #000; }
+  .media audio { width: 100%; }
+  .placeholder { border: 1px dashed var(--line); border-radius: 10px; padding: 14px; background: var(--bg2); font-style: italic; }
+  .placeholder::before { content: attr(data-kind); display: block; font-style: normal; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin-bottom: 6px; }
+  details { margin-top: 6px; } summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+  details p { font-style: italic; margin: 6px 0 0; }
+  .progress { display: flex; gap: 6px; margin: 4px 0 18px; }
+  .progress span { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+  .progress span.on { background: var(--accent); }
+  .dist { font-family: var(--serif); font-size: 3rem; text-align: center; margin: 10px 0 0; }
+  .center { text-align: center; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: .9rem; color: var(--muted); }
+  .topbar button { background: none; border: 0; color: var(--muted); font-size: 1.4rem; cursor: pointer; padding: 4px 8px; }
+  .hint { background: var(--bg2); border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 6px; margin: 8px 0; }
+  .menu { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: flex; align-items: flex-end; z-index: 10; }
+  .menu .sheet { background: var(--bg2); width: 100%; max-width: 560px; margin: 0 auto; border-radius: 16px 16px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); }
+  .fog { position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .35;
+         background: radial-gradient(circle at 20% 110%, rgba(180,200,180,.18), transparent 45%), radial-gradient(circle at 90% 100%, rgba(180,200,180,.12), transparent 40%); }
+  .warn { background: rgba(224,112,90,.12); border: 1px solid rgba(224,112,90,.4); border-radius: 10px; padding: 10px 12px; font-size: .92rem; margin-bottom: 12px; }
+  canvas { width: 100%; border-radius: 10px; }
+  .stat { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 6px 0; }
+</style>
+</head>
+<body>
+<div class="fog"></div>
+<div id="app"></div>
+<div id="menu"></div>
+
+<script src="spiel-daten.js"></script>
+<script>
+"use strict";
+/* ===================== Zustand ===================== */
+const KEY = "waldkrimi-stand-v" + GAME.version;
+const TEST = /[?&]test/.test(location.search);
+let S = load() || fresh();
+let watchId = null, lastPos = null;
+
+function fresh() {
+  return { screen: "start", mode: null, team: "", start: null, end: null, st: 0,
+           solved: {}, picks: {}, hints: {}, wrong: 0, revealed: {} };
+}
+function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function M() { return GAME.modes[S.mode]; }
+function station() { return M().stations[S.st]; }
+function loc(i) { return GAME.locations[i] || {}; }
+function key(t) { return S.st + "-" + t; }
+
+/* ===================== Hilfsfunktionen ===================== */
+const $ = s => document.querySelector(s);
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function norm(s) { return String(s).toLowerCase().normalize("NFC").replace(/[\s.,:;!?\-–_'"„“”()\/]/g, ""); }
+function num(s) { const n = parseFloat(String(s).replace(/\./g, "").replace(",", ".").replace(/[^\d.\-]/g, "")); return isNaN(n) ? null : n; }
+function haversine(a, b, c, d) {
+  const R = 6371000, r = x => x * Math.PI / 180;
+  const dl = r(c - a), dg = r(d - b);
+  const h = Math.sin(dl / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(dg / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function fmtDist(m) { return m < 1000 ? Math.round(m) + " m" : (m / 1000).toFixed(1).replace(".", ",") + " km"; }
+function penaltyMin() {
+  let p = 0;
+  for (const k in S.hints) { const n = S.hints[k]; p += Math.min(n, 2) * GAME.hintPenaltyMin + (n >= 3 ? GAME.solutionPenaltyMin : 0); }
+  return p;
+}
+function totalHints() { let n = 0; for (const k in S.hints) n += S.hints[k]; return n; }
+function fmtTime(ms) { const m = Math.round(ms / 60000); return Math.floor(m / 60) + " Std. " + String(m % 60).padStart(2, "0") + " Min."; }
+
+/* ===================== Medien ===================== */
+function mediaHTML(list) {
+  return (list || []).map(m => {
+    const tr = m.transcript ? `<details><summary>Text anzeigen</summary><p>${esc(m.transcript)}</p></details>` : "";
+    const kind = { audio: "Audio", video: "Video", image: "Bild" }[m.type] || "Hinweis";
+    const ph = `<div class="placeholder" data-kind="${kind} – Datei fehlt noch">${esc(m.transcript || "")}</div>`;
+    let el = "";
+    if (m.type === "audio") el = `<audio controls preload="none" src="${esc(m.src)}" onerror="missing(this)"></audio>`;
+    else if (m.type === "video") el = `<video controls playsinline preload="metadata" src="${esc(m.src)}" onerror="missing(this)"></video>`;
+    else if (m.type === "image") el = `<img loading="lazy" src="${esc(m.src)}" alt="${esc(m.title)}" onerror="missing(this)">`;
+    else el = `<p>${esc(m.transcript)}</p>`;
+    return `<div class="media"><div class="mt">${esc(m.title || kind)}</div>${el}<template>${ph}</template>${m.type === "image" ? "" : tr}</div>`;
+  }).join("");
+}
+window.missing = function (el) {
+  const box = el.parentNode; if (!box) return;
+  const t = box.querySelector("template"); if (!t) return;
+  el.replaceWith(t.content.cloneNode(true));
+  const d = box.querySelector("details"); if (d) d.remove();
+};
+// Audio mit preload=none löst bei fehlender Datei erst beim Abspielen einen Fehler aus – vorab prüfen:
+function probeMedia() {
+  if (location.protocol === "file:") return;
+  document.querySelectorAll("audio[src], video[src]").forEach(el => {
+    fetch(el.getAttribute("src"), { method: "HEAD" }).then(r => { if (!r.ok) missing(el); }).catch(() => {});
+  });
+}
+
+/* ===================== Rendering ===================== */
+function render() {
+  stopWatch();
+  document.body.className = S.mode === "profi" ? "profi" : "";
+  const fn = { start: vStart, intro: vIntro, nav: vNav, station: vStation, after: vAfter, end: vEnd }[S.screen] || vStart;
+  $("#app").innerHTML = fn();
+  window.scrollTo(0, 0);
+  bind();
+  probeMedia();
+  if (S.screen === "nav") startWatch();
+}
+
+function topbar() {
+  if (!S.mode) return "";
+  return `<div class="topbar"><span>${esc(M().label)} · ${esc(S.team)}</span><button onclick="openMenu()" aria-label="Menü">☰</button></div>`;
+}
+function progress() {
+  const n = M().stations.length;
+  return `<div class="progress">${Array.from({ length: n }, (_, i) => `<span class="${i < S.st || (i === S.st && S.screen === "after") ? "on" : ""}"></span>`).join("")}</div>`;
+}
+
+function vStart() {
+  const f = GAME.modes.familie, p = GAME.modes.profi;
+  return `
+  <div class="center" style="margin:28px 0 22px">
+    <div class="eyebrow">Ein Outdoor-Escape-Spiel</div>
+    <h1>${esc(GAME.title)}</h1>
+    <p class="muted">Löst einen Fall im Wald – mit eurem Handy, GPS und echten Spuren vor Ort.</p>
+  </div>
+  <div class="card">
+    <label class="q" for="team">Euer Team-Name</label>
+    <input id="team" type="text" maxlength="30" placeholder="z. B. Die Spürnasen" value="${esc(S.team)}">
+  </div>
+  <button class="mode familie" data-mode="familie"><span class="eyebrow">${esc(f.label)}</span><b>${esc(f.title)}</b>${esc(f.teaser)}<br><span class="muted">${esc(f.duration)}</span></button>
+  <button class="mode profi" data-mode="profi"><span class="eyebrow" style="color:#e86a5f">${esc(p.label)}</span><b>${esc(p.title)}</b>${esc(p.teaser)}<br><span class="muted">${esc(p.duration)}</span></button>
+  <div class="card">
+    <h3>Vor dem Start</h3>
+    <p class="muted">Im Wald ist das Netz oft schlecht. Ladet das Spiel vorher herunter – am besten im WLAN.</p>
+    <button class="btn ghost" onclick="offline()">Spiel herunterladen (offline)</button>
+    <div id="offst" class="muted"></div>
+  </div>
+  <p class="muted center">${esc(GAME.safety)}</p>`;
+}
+
+function vIntro() {
+  const m = M();
+  return `${topbar()}
+  <div class="eyebrow">Der Fall</div>
+  <h1>${esc(m.title)}</h1>
+  <div class="card"><p>${esc(m.intro.text)}</p>${mediaHTML(m.intro.media)}</div>
+  <div class="warn">${esc(GAME.safety)}</div>
+  <p class="muted">Für das Spiel braucht ihr GPS. Bitte erlaubt gleich den Standortzugriff.</p>
+  <button class="btn" onclick="go('nav')">Ermittlung starten</button>`;
+}
+
+function vNav() {
+  const L = loc(S.st), hasGeo = L.lat != null && L.lng != null;
+  const map = hasGeo ? `https://www.openstreetmap.org/?mlat=${L.lat}&mlon=${L.lng}#map=18/${L.lat}/${L.lng}` : "";
+  return `${topbar()}${progress()}
+  <div class="eyebrow">Station ${S.st + 1} von ${M().stations.length}</div>
+  <h2>${esc(L.name || station().title)}</h2>
+  <div class="card center">
+    ${hasGeo ? `<div class="muted">Entfernung</div><div class="dist" id="dist">…</div>
+      <div id="geost" class="muted">Suche GPS-Signal …</div>` :
+      `<p class="muted">Für diese Station sind noch keine Koordinaten eingetragen. Ihr könnt sie direkt öffnen.</p>`}
+  </div>
+  <button class="btn" id="arrive" ${hasGeo && !TEST ? "disabled" : ""} onclick="arrive()">Wir sind da – Station öffnen</button>
+  ${hasGeo ? `<a class="btn ghost" href="${map}" target="_blank" rel="noopener">Karte öffnen</a>` : ""}
+  ${hasGeo && !TEST ? `<button class="btn ghost small" onclick="manual()">GPS klappt nicht?</button>` : ""}`;
+}
+
+function vStation() {
+  const s = station(), tasks = s.tasks || [];
+  const hintsUsed = S.hints[S.st] || 0;
+  let html = `${topbar()}${progress()}
+  <div class="eyebrow">Station ${S.st + 1} · ${esc(loc(S.st).name || "")}</div>
+  <h2>${esc(s.title)}</h2>`;
+  if (s.intro) html += `<p>${esc(s.intro)}</p>`;
+  if (s.media && s.media.length) html += `<div class="card">${mediaHTML(s.media)}</div>`;
+  html += `<div class="card">`;
+  tasks.forEach((t, i) => {
+    const done = !!S.solved[key(i)];
+    const open = i === 0 || S.solved[key(i - 1)];
+    if (!open) return;
+    html += `<div class="task ${done ? "done" : ""}" id="t${i}"><div class="q">${esc(t.q)}</div>`;
+    if (done) {
+      html += `<div class="fb ok">${esc(S.picks[key(i)] || "Gelöst")}</div>`;
+      if (t.reveal) html += `<div style="margin-top:10px">${mediaHTML(t.reveal)}</div>`;
+    } else html += taskInput(t, i);
+    html += `</div>`;
+  });
+  html += `</div>`;
+  // Hinweise
+  html += `<div class="card"><h3>Ihr kommt nicht weiter?</h3>`;
+  (s.hints || []).slice(0, hintsUsed).forEach((h, i) => html += `<div class="hint"><b>Hinweis ${i + 1}:</b> ${esc(h)}</div>`);
+  if (hintsUsed >= 3) html += `<div class="hint"><b>Lösung:</b> ${esc(s.solution)}</div>`;
+  if (hintsUsed < 2 && (s.hints || [])[hintsUsed]) html += `<button class="btn ghost small" onclick="hint()">Hinweis ${hintsUsed + 1} (+${GAME.hintPenaltyMin} Min.)</button>`;
+  else if (hintsUsed < 3) html += `<button class="btn ghost small" onclick="hint()">Lösung anzeigen (+${GAME.solutionPenaltyMin} Min.)</button>`;
+  html += `</div>`;
+  if (tasks.every((t, i) => S.solved[key(i)])) html += `<button class="btn" onclick="finishStation()">Weiter</button>`;
+  return html;
+}
+
+function taskInput(t, i) {
+  if (t.type === "code") return `<input type="text" id="in${i}" autocomplete="off" autocapitalize="off" placeholder="Antwort"><button class="btn" data-check="${i}">Prüfen</button><div class="fb" id="fb${i}"></div>`;
+  if (t.type === "range") return `<input type="number" inputmode="decimal" id="in${i}" placeholder="${esc(t.unit || "Zahl")}"><button class="btn" data-check="${i}">Prüfen</button><div class="fb" id="fb${i}"></div>`;
+  if (t.type === "choice" || t.type === "multi") return t.options.map((o, j) => `<button class="opt" data-opt="${i}" data-j="${j}">${esc(o)}</button>`).join("") +
+      `<button class="btn" data-check="${i}">${t.type === "multi" ? "Auswahl prüfen" : "Prüfen"}</button><div class="fb" id="fb${i}"></div>`;
+  if (t.type === "photo") return `<label class="btn ghost">Foto aufnehmen<input type="file" accept="image/*" capture="environment" id="in${i}" hidden></label>
+      <button class="btn" data-check="${i}">Erledigt</button><div class="fb" id="fb${i}"></div>`;
+  return "";
+}
+
+function vAfter() {
+  const a = station().after || {};
+  return `${topbar()}${progress()}
+  <div class="eyebrow">Station ${S.st + 1} gelöst</div>
+  <h2>Neues Indiz</h2>
+  <div class="card">${a.text ? `<p>${esc(a.text)}</p>` : ""}${mediaHTML(a.media)}</div>
+  <button class="btn" onclick="next()">Zur nächsten Station</button>`;
+}
+
+function vEnd() {
+  const m = M(), dur = (S.end || Date.now()) - S.start;
+  return `${topbar()}
+  <div class="eyebrow">Fall gelöst</div>
+  <h1>Geschafft!</h1>
+  <div class="card"><p>${esc(m.outro.text)}</p>${mediaHTML(m.outro.media)}</div>
+  <div class="card">
+    <div class="stat"><span>Spielzeit</span><b>${fmtTime(dur)}</b></div>
+    <div class="stat"><span>Hinweise</span><b>${totalHints()} (+${penaltyMin()} Min.)</b></div>
+    <div class="stat"><span>Falsche Antworten</span><b>${S.wrong}</b></div>
+    <div class="stat" style="border:0"><span>Gesamtzeit</span><b>${fmtTime(dur + penaltyMin() * 60000)}</b></div>
+  </div>
+  <div class="card"><h3>Eure Urkunde</h3><canvas id="cert" width="1080" height="1350"></canvas>
+    <a class="btn" id="dl" download="Urkunde-Waldkrimi.png">Urkunde speichern</a></div>
+  <button class="btn ghost" onclick="reset()">Neues Spiel</button>`;
+}
+
+/* ===================== Interaktion ===================== */
+function bind() {
+  document.querySelectorAll(".mode").forEach(b => b.onclick = () => {
+    const team = ($("#team").value || "").trim();
+    if (!team) { $("#team").focus(); $("#team").classList.add("shake"); setTimeout(() => $("#team").classList.remove("shake"), 400); return; }
+    S = fresh(); S.team = team; S.mode = b.dataset.mode; S.start = Date.now(); S.screen = "intro"; save(); render();
+  });
+  document.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    const i = +b.dataset.opt, t = station().tasks[i];
+    if (t.type === "choice") document.querySelectorAll(`.opt[data-opt="${i}"]`).forEach(x => x.classList.remove("sel"));
+    b.classList.toggle("sel");
+  });
+  document.querySelectorAll("[data-check]").forEach(b => b.onclick = () => check(+b.dataset.check));
+  document.querySelectorAll("input[id^=in]").forEach(inp => inp.addEventListener("keydown", e => { if (e.key === "Enter") check(+inp.id.slice(2)); }));
+  if (S.screen === "end") drawCert();
+}
+
+function check(i) {
+  const t = station().tasks[i], fb = $("#fb" + i);
+  let ok = false, label = "";
+  if (t.type === "code") {
+    const v = $("#in" + i).value; if (!v.trim()) return;
+    ok = !t.answers || t.answers.some(a => norm(a) === norm(v)); label = v.trim();
+  } else if (t.type === "range") {
+    const v = num($("#in" + i).value); if (v == null) return;
+    ok = (t.min == null || v >= t.min) && (t.max == null || v <= t.max); label = v + " " + (t.unit || "");
+  } else if (t.type === "choice") {
+    const sel = document.querySelector(`.opt.sel[data-opt="${i}"]`); if (!sel) return;
+    const j = +sel.dataset.j; ok = t.correct == null || j === t.correct; label = t.options[j];
+  } else if (t.type === "multi") {
+    const js = [...document.querySelectorAll(`.opt.sel[data-opt="${i}"]`)].map(x => +x.dataset.j).sort();
+    if (!js.length) return;
+    ok = t.correct == null || JSON.stringify(js) === JSON.stringify([...t.correct].sort());
+    label = js.map(j => t.options[j]).join(", ");
+  } else if (t.type === "photo") { ok = true; label = "Erledigt"; }
+
+  if (ok) {
+    S.solved[key(i)] = true; S.picks[key(i)] = "Richtig: " + label; save(); render();
+    const el = $("#t" + (i + 1)) || $("#t" + i); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+  } else {
+    S.wrong++; save();
+    fb.className = "fb bad"; fb.textContent = S.mode === "profi" ? "Das passt nicht zu den Indizien." : "Leider falsch – versucht es noch einmal!";
+    const box = $("#t" + i); box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
+  }
+}
+
+window.hint = function () { S.hints[S.st] = (S.hints[S.st] || 0) + 1; save(); render(); window.scrollTo(0, document.body.scrollHeight); };
+window.go = function (s) { S.screen = s; save(); render(); };
+window.arrive = function () { S.screen = "station"; save(); render(); };
+window.manual = function () {
+  if (confirm("Station ohne GPS öffnen? Nur nutzen, wenn ihr wirklich vor Ort seid.")) arrive();
+};
+window.finishStation = function () {
+  const s = station();
+  if (s.after && (s.after.text || (s.after.media || []).length)) { go("after"); return; }
+  next();
+};
+window.next = function () {
+  if (S.st >= M().stations.length - 1) { S.end = S.end || Date.now(); S.screen = "end"; }
+  else { S.st++; S.screen = "nav"; }
+  save(); render();
+};
+window.reset = function () {
+  if (!confirm("Spielstand wirklich löschen und neu starten?")) return;
+  S = fresh(); save(); closeMenu(); render();
+};
+
+/* ===================== GPS ===================== */
+function startWatch() {
+  const L = loc(S.st);
+  if (L.lat == null || !navigator.geolocation) {
+    if (L.lat != null) { const g = $("#geost"); if (g) g.textContent = "Dieses Gerät unterstützt kein GPS."; }
+    return;
+  }
+  watchId = navigator.geolocation.watchPosition(p => {
+    lastPos = p.coords;
+    const d = haversine(p.coords.latitude, p.coords.longitude, L.lat, L.lng);
+    const r = L.radius || 40, el = $("#dist"), st = $("#geost"), b = $("#arrive");
+    if (el) el.textContent = fmtDist(d);
+    const near = d <= r + Math.min(p.coords.accuracy || 0, 25);
+    if (st) st.textContent = near ? "Ihr seid am Ziel!" : `Genauigkeit ± ${Math.round(p.coords.accuracy)} m`;
+    if (b) b.disabled = !near && !TEST;
+  }, err => {
+    const st = $("#geost");
+    if (st) st.textContent = err.code === 1 ? "Standortzugriff verweigert – bitte in den Einstellungen erlauben." : "Kein GPS-Signal. Geht ein Stück ins Freie.";
+  }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+}
+function stopWatch() { if (watchId != null && navigator.geolocation) navigator.geolocation.clearWatch(watchId); watchId = null; }
+
+/* ===================== Menü ===================== */
+window.openMenu = function () {
+  $("#menu").innerHTML = `<div class="menu" onclick="if(event.target===this)closeMenu()"><div class="sheet">
+    <h3>Menü</h3>
+    <div class="stat"><span>Fall</span><b>${esc(M().title)}</b></div>
+    <div class="stat"><span>Station</span><b>${S.st + 1} / ${M().stations.length}</b></div>
+    <div class="stat"><span>Bisher</span><b>${S.start ? fmtTime(Date.now() - S.start) : "–"}</b></div>
+    <p></p>
+    ${S.st > 0 || S.screen !== "nav" ? `<button class="btn ghost" onclick="closeMenu();replayPrev()">Alle bisherigen Indizien ansehen</button>` : ""}
+    <button class="btn ghost" onclick="offline()">Spiel offline speichern</button><div id="offst" class="muted"></div>
+    <button class="btn ghost" onclick="reset()">Spiel abbrechen &amp; neu starten</button>
+    <button class="btn" onclick="closeMenu()">Schließen</button></div></div>`;
+};
+window.closeMenu = function () { $("#menu").innerHTML = ""; };
+window.replayPrev = function () {
+  const m = M(); let html = "";
+  m.stations.forEach((s, i) => {
+    if (i > S.st) return;
+    const list = [...(m.intro.media || []), ...(s.media || [])];
+    (s.tasks || []).forEach((t, j) => { if (t.reveal && S.solved[i + "-" + j]) list.push(...t.reveal); });
+    if (s.after && (i < S.st || S.screen === "after")) list.push(...(s.after.media || []));
+    if (list.length) html += `<h3>Station ${i + 1}: ${esc(s.title)}</h3>${mediaHTML(list)}`;
+  });
+  $("#menu").innerHTML = `<div class="menu"><div class="sheet" style="max-height:90vh;overflow:auto">
+    <h2>Indizien</h2>${html || "<p class='muted'>Noch keine Indizien.</p>"}<button class="btn" onclick="closeMenu()">Zurück</button></div></div>`;
+  probeMedia();
+};
+
+/* ===================== Offline ===================== */
+function allMedia() {
+  const out = new Set();
+  const add = l => (l || []).forEach(m => m.src && out.add(m.src));
+  Object.values(GAME.modes).forEach(m => {
+    add(m.intro.media); add(m.outro.media);
+    m.stations.forEach(s => { add(s.media); if (s.after) add(s.after.media); (s.tasks || []).forEach(t => add(t.reveal)); });
+  });
+  return [...out];
+}
+window.offline = async function () {
+  const st = $("#offst");
+  if (!("caches" in window) || location.protocol === "file:") { if (st) st.textContent = "Offline-Speichern funktioniert erst, wenn das Spiel auf der Website liegt."; return; }
+  const files = ["./", "index.html", "spiel-daten.js", "manifest.json", "icon.svg", "icon-192.png", ...allMedia()];
+  const c = await caches.open("waldkrimi-v" + GAME.version);
+  let ok = 0, miss = 0;
+  for (const f of files) {
+    if (st) st.textContent = `Lade … ${ok + miss + 1} / ${files.length}`;
+    try { const r = await fetch(f, { cache: "reload" }); if (r.ok) { await c.put(f, r); ok++; } else miss++; } catch (e) { miss++; }
+  }
+  if (st) st.textContent = `Fertig: ${ok} Dateien gespeichert${miss ? `, ${miss} noch nicht vorhanden` : ""}. Ihr könnt jetzt offline spielen.`;
+};
+if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+
+/* ===================== Urkunde ===================== */
+function drawCert() {
+  const cv = $("#cert"); if (!cv) return;
+  const x = cv.getContext("2d"), m = M(), W = 1080, H = 1350, pro = S.mode === "profi";
+  const acc = pro ? "#c8423a" : "#b8862b";
+  x.fillStyle = "#f4efe2"; x.fillRect(0, 0, W, H);
+  x.strokeStyle = acc; x.lineWidth = 6; x.strokeRect(40, 40, W - 80, H - 80);
+  x.lineWidth = 2; x.strokeRect(58, 58, W - 116, H - 116);
+  // Bäume
+  x.fillStyle = pro ? "#2b2f36" : "#2f4a35";
+  for (let i = 0; i < 14; i++) {
+    const bx = 70 + i * 72, h = 120 + ((i * 53) % 90), by = H - 70;
+    x.beginPath(); x.moveTo(bx, by - h); x.lineTo(bx - 32, by); x.lineTo(bx + 32, by); x.closePath(); x.fill();
+  }
+  x.textAlign = "center"; x.fillStyle = acc; x.font = "600 34px Georgia, serif";
+  x.fillText(pro ? "AKTE GESCHLOSSEN" : "URKUNDE", W / 2, 190);
+  x.fillStyle = "#1d1d1d"; x.font = "78px Georgia, serif";
+  wrap(x, m.certTitle, W / 2, 320, 900, 88);
+  x.font = "italic 36px Georgia, serif"; x.fillStyle = "#555"; x.fillText("Hiermit wird bestätigt, dass", W / 2, 500);
+  x.font = "bold 70px Georgia, serif"; x.fillStyle = "#1d1d1d"; wrap(x, S.team, W / 2, 600, 900, 78);
+  x.font = "italic 36px Georgia, serif"; x.fillStyle = "#555"; x.fillText(m.certText, W / 2, 720);
+  x.font = "44px Georgia, serif"; x.fillStyle = acc; x.fillText("„" + m.title + "“", W / 2, 800);
+  const dur = (S.end || Date.now()) - S.start;
+  x.font = "32px Georgia, serif"; x.fillStyle = "#333";
+  x.fillText("Zeit: " + fmtTime(dur + penaltyMin() * 60000) + "  ·  Hinweise: " + totalHints(), W / 2, 900);
+  x.fillText(new Date(S.end || Date.now()).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" }), W / 2, 950);
+  $("#dl").href = cv.toDataURL("image/png");
+}
+function wrap(x, text, cx, y, maxW, lh) {
+  const words = String(text).split(" "); let line = "", lines = [];
+  words.forEach(w => { const t = line ? line + " " + w : w; if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
+  lines.push(line); lines.forEach((l, i) => x.fillText(l, cx, y + i * lh));
+}
+
+render();
+</script>
+</body>
+</html>
